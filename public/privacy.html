@@ -3,208 +3,110 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — marra.</title>
+  <title>Privacy Policy | marra</title>
   <meta name="description" content="marra privacy policy. What data the app holds, who can see it, how long it is kept, and your rights." />
-  <meta name="theme-color" content="#FF5C47" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🟠</text></svg>" />
+  <meta name="theme-color" content="#FAF9F7" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23FF5C47'/></svg>" />
 
-  <meta property="og:title" content="Privacy Policy — marra." />
+  <meta property="og:title" content="Privacy Policy | marra" />
   <meta property="og:description" content="How marra handles merchant and customer data." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://getmarra.com/privacy" />
+  <meta property="og:image" content="https://getmarra.com/og-image.png" />
 
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,800,900&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600&display=swap" rel="stylesheet" />
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { -webkit-font-smoothing: antialiased; }
-    ::selection { background: rgba(255,92,71,0.15); }
 
     :root {
-      --coral:       #FF5C47;
-      --coral-light: rgba(255,92,71,0.07);
-      --ink:         #0F0E0D;
-      --ink-2:       #1C1B19;
-      --warm-white:  #FAF9F7;
-      --stone:       #F4F2EF;
-      --stone-2:     #EAE7E3;
-      --muted:       #8C8882;
-      --muted-2:     #B8B4AF;
-      --line:        rgba(0,0,0,0.07);
+      --bg:         #FAF9F7;
+      --ink:        #0F0E0D;
+      --secondary:  #6B6760;
+      --line:       rgba(0,0,0,.07);
+      --coral:      #FF5C47; /* lines and accents only */
     }
 
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--warm-white);
-      color: var(--ink);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg); color: var(--ink);
+      -webkit-font-smoothing: antialiased;
     }
+    ::selection { background: rgba(255,92,71,.18); }
 
-    .nav-link {
-      font-family: 'Satoshi', sans-serif; font-size: 14px; font-weight: 500;
-      color: var(--ink); text-decoration: none; opacity: 0.45; transition: opacity 0.15s;
-    }
-    .nav-link:hover { opacity: 1; }
-
-    .cta-primary {
-      background: var(--coral); color: #fff;
-      padding: 10px 22px; border-radius: 10px;
-      font-family: 'Satoshi', sans-serif;
-      font-size: 14px; font-weight: 700;
-      text-decoration: none; display: inline-block;
-      letter-spacing: -0.01em; cursor: pointer; border: none;
-      box-shadow: 0 1px 2px rgba(255,92,71,0.2), 0 8px 24px rgba(255,92,71,0.28);
-      transition: transform 0.18s, box-shadow 0.18s;
-    }
-    .cta-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 1px 2px rgba(255,92,71,0.2), 0 18px 40px rgba(255,92,71,0.38);
-    }
-
-    nav {
-      position: sticky; top: 0; z-index: 200;
-      background: rgba(250,249,247,0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav-inner {
-      max-width: 1100px; margin: 0 auto; padding: 15px 28px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .nav-left {
-      display: flex; align-items: center; gap: 36;
-    }
-    .nav-links {
-      display: flex; gap: 24;
-    }
-    .logo {
-      font-weight: 900; font-size: 20px; color: var(--ink);
-      letter-spacing: -0.05em; text-decoration: none;
-    }
-    .logo-dot { color: var(--coral); }
-
-    main {
-      flex: 1;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 80px 28px 100px;
-      width: 100%;
-    }
-
-    .page-label {
-      font-size: 12px; font-weight: 700; color: var(--coral);
-      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px;
-    }
-
-    h1 {
-      font-family: 'Satoshi', sans-serif;
-      font-size: clamp(28px, 5vw, 40px);
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      line-height: 1.1;
-      margin-bottom: 12px;
-    }
-
-    .updated {
-      font-size: 13px; color: var(--muted); margin-bottom: 48px;
-    }
-
-    h2 {
-      font-family: 'Satoshi', sans-serif;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin-top: 40px;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    h2 .section-num {
-      color: var(--coral);
-      font-weight: 900;
-      margin-right: 8px;
-    }
-
-    p, li {
-      font-size: 14px;
-      line-height: 1.75;
-      color: #3D3B38;
-      margin-bottom: 10px;
-    }
-
-    ul {
-      padding-left: 20px;
-      margin-bottom: 12px;
-    }
-
-    li {
-      margin-bottom: 6px;
-    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
 
     a {
-      color: var(--coral);
-      text-decoration: none;
-      font-weight: 600;
+      color: var(--ink); font-weight: 500;
+      text-decoration: underline; text-decoration-color: var(--coral);
+      text-decoration-thickness: 2px; text-underline-offset: 4px;
     }
-    a:hover {
-      text-decoration: underline;
+    a:hover { text-decoration-color: var(--ink); }
+
+    header .wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 24px; padding-bottom: 24px;
+    }
+    .wordmark {
+      font-weight: 600; font-size: 22px; letter-spacing: -0.04em;
+      text-decoration: none; padding: 6px 0;
+    }
+    .wordmark span { color: var(--coral); }
+    header a:not(.wordmark) { font-size: 15px; padding: 10px 0; }
+
+    main { max-width: 720px; margin: 0 auto; padding: 72px 28px 96px; }
+
+    .page-label { font-size: 15px; font-weight: 500; color: var(--secondary); margin-bottom: 12px; }
+
+    h1 {
+      font-size: clamp(40px, 7vw, 72px); font-weight: 600;
+      letter-spacing: -0.04em; line-height: 1.02; margin-bottom: 20px;
     }
 
-    strong {
-      font-weight: 700;
-      color: var(--ink);
-    }
+    .updated { font-size: 15px; color: var(--secondary); margin-bottom: 56px; }
 
-    .contact-box {
-      background: var(--stone);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px 24px;
-      margin-top: 12px;
+    h2 {
+      font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25;
+      margin-top: 56px; margin-bottom: 16px; padding-top: 24px;
+      border-top: 1px solid var(--line);
     }
-    .contact-box p {
-      margin-bottom: 4px;
-    }
+    h2 .section-num { color: var(--secondary); font-weight: 500; margin-right: 10px; }
 
-    footer {
-      background: var(--ink-2);
-      border-top: 1px solid rgba(255,255,255,0.04);
-      padding: 28px;
-      text-align: center;
+    p, li { font-size: 16px; line-height: 1.7; color: #3D3B38; margin-bottom: 10px; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; }
+    strong { font-weight: 600; color: var(--ink); }
+    code { font-size: 14px; }
+
+    .contact p { margin-bottom: 4px; }
+
+    footer { border-top: 1px solid var(--line); }
+    footer .wrap {
+      display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: baseline; justify-content: space-between;
+      padding-top: 40px; padding-bottom: 56px;
     }
-    .footer-logo {
-      font-weight: 900; font-size: 18px; color: #fff; letter-spacing: -0.04em;
-    }
-    .footer-sub {
-      font-size: 12px; color: rgba(255,255,255,0.18); margin-top: 8px;
-    }
+    footer p { font-size: 15px; color: var(--secondary); margin: 0; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; }
+    footer nav a { padding: 8px 0; }
 
     @media (max-width: 820px) {
-      .nav-links { display: none; }
+      .wrap { padding: 0 20px; }
+      main { padding: 40px 20px 64px; }
+      footer .wrap { flex-direction: column; padding-bottom: 40px; }
     }
   </style>
 </head>
 <body>
 
-  <nav>
-    <div class="nav-inner">
-      <div class="nav-left">
-        <a href="/" class="logo">marra<span class="logo-dot">.</span></a>
-        <div class="nav-links">
-          <a href="/#features" class="nav-link">Features</a>
-          <a href="/#pricing" class="nav-link">Pricing</a>
-        </div>
-      </div>
-      <a href="/" class="cta-primary">Install free</a>
+  <header>
+    <div class="wrap">
+      <a class="wordmark" href="/" aria-label="marra home">marra<span>.</span></a>
+      <a href="/#waitlist">Join the waitlist</a>
     </div>
-  </nav>
+  </header>
 
   <main>
     <p class="page-label">Legal</p>
@@ -214,7 +116,7 @@
     <h2><span class="section-num">01</span> Who we are</h2>
     <p>marra is a Shopify referral app operated by <strong>Useful for Humans</strong>, based in the North East of England, United Kingdom.</p>
     <p>Merchants who install marra decide how it is used in their store. For their customers' data, the merchant is the controller and we act on the merchant's behalf.</p>
-    <div class="contact-box">
+    <div class="contact">
       <p><strong>Email:</strong> <a href="mailto:hello@getmarra.com">hello@getmarra.com</a></p>
       <p><strong>Website:</strong> <a href="https://getmarra.com">https://getmarra.com</a></p>
     </div>
@@ -258,9 +160,9 @@
 
     <h2><span class="section-num">04</span> Emails we send</h2>
     <ul>
-      <li><strong>Referral link email</strong> — sent once to a person who enters their email on a store's sign-up page. Sent once to a buyer only if Shopify reports that they subscribed to that store's email marketing. Other buyers see their link on the order thank-you page and are not emailed.</li>
-      <li><strong>Reward email</strong> — sent to a customer when a friend's order earns them store credit or a reward code. Reward code emails are sent even after unsubscribing, because the email contains the reward.</li>
-      <li><strong>Customer data export</strong> — sent to the merchant's store email when Shopify forwards a customer's data request (see section 10).</li>
+      <li><strong>Referral link email</strong>: sent once to a person who enters their email on a store's sign-up page. Sent once to a buyer only if Shopify reports that they subscribed to that store's email marketing. Other buyers see their link on the order thank-you page and are not emailed.</li>
+      <li><strong>Reward email</strong>: sent to a customer when a friend's order earns them store credit or a reward code. Reward code emails are sent even after unsubscribing, because the email contains the reward.</li>
+      <li><strong>Customer data export</strong>: sent to the merchant's store email when Shopify forwards a customer's data request (see section 10).</li>
     </ul>
     <p>Customer emails contain the customer's first name (if we have it), the store's name, their referral link or reward, the reason they received it and an unsubscribe link. They are sent from hello@getmarra.com under the store's name, with the store's contact email as the reply address.</p>
 
@@ -287,9 +189,9 @@
     <h2><span class="section-num">07</span> Service providers</h2>
     <p>marra uses the following providers to operate. Each receives only what is listed.</p>
     <ul>
-      <li><strong>Shopify</strong> — the platform marra runs on. We read customer emails, first names, marketing consent and order counts from the store, and write discount codes and store credit to it. We also send Shopify the store's ID to check its marra subscription.</li>
-      <li><strong>Railway</strong> — application hosting and database, in the United States. Holds all the data in section 02 and our server logs.</li>
-      <li><strong>Resend</strong> — email delivery. Receives each email we send: the recipient's address, the content described in section 04 and, for a customer data request, the export file. Resend tells us whether each email was delivered.</li>
+      <li><strong>Shopify</strong>: the platform marra runs on. We read customer emails, first names, marketing consent and order counts from the store, and write discount codes and store credit to it. We also send Shopify the store's ID to check its marra subscription.</li>
+      <li><strong>Railway</strong>: application hosting and database, in the United States. Holds all the data in section 02 and our server logs.</li>
+      <li><strong>Resend</strong>: email delivery. Receives each email we send: the recipient's address, the content described in section 04 and, for a customer data request, the export file. Resend tells us whether each email was delivered.</li>
     </ul>
     <p>The order thank-you page offers a "Share on WhatsApp" button. It opens WhatsApp with the customer's link filled in; marra sends nothing to WhatsApp itself.</p>
 
@@ -301,14 +203,14 @@
       <li>The providers listed in section 07 are our sub-processors.</li>
     </ul>
 
-    <h2><span class="section-num">09</span> Your rights (GDPR — EEA and UK)</h2>
+    <h2><span class="section-num">09</span> Your rights (GDPR, EEA and UK)</h2>
     <p>Under the General Data Protection Regulation, you have the right to:</p>
     <ul>
-      <li><strong>Access</strong> — request a copy of the personal data held about you</li>
-      <li><strong>Erasure</strong> — request deletion of your personal data</li>
-      <li><strong>Rectification</strong> — request correction of inaccurate data</li>
-      <li><strong>Portability</strong> — request your data in a machine-readable format</li>
-      <li><strong>Objection</strong> — object to the processing of your data</li>
+      <li><strong>Access</strong>: request a copy of the personal data held about you</li>
+      <li><strong>Erasure</strong>: request deletion of your personal data</li>
+      <li><strong>Rectification</strong>: request correction of inaccurate data</li>
+      <li><strong>Portability</strong>: request your data in a machine-readable format</li>
+      <li><strong>Objection</strong>: object to the processing of your data</li>
     </ul>
     <p>If you are a customer of a store that uses marra, the quickest route is to ask that store: requests made through Shopify reach us automatically (see section 10). You can also contact <a href="mailto:hello@getmarra.com">hello@getmarra.com</a>. We respond to all requests within 30 days.</p>
     <p>Every referral email has an unsubscribe link.</p>
@@ -316,15 +218,15 @@
     <h2><span class="section-num">10</span> Shopify data requests</h2>
     <p>marra handles Shopify's three mandatory privacy webhooks automatically, as soon as Shopify sends them:</p>
     <ul>
-      <li><strong>customers/data_request</strong> — we email the merchant a file with everything we hold about that customer: their referral profile, the referrals they made, the referrals they received and their reward codes. The merchant passes it on to the customer.</li>
-      <li><strong>customers/redact</strong> — we delete the customer's referral profile, click records and email records, and remove their email address and customer ID from any referred order. Rewards still waiting to be issued to them are cancelled. The order records themselves (order number, amounts, status) are kept with no link to the person.</li>
-      <li><strong>shop/redact</strong> — we delete everything we hold for the store, as described in section 06.</li>
+      <li><strong>customers/data_request</strong>: we email the merchant a file with everything we hold about that customer: their referral profile, the referrals they made, the referrals they received and their reward codes. The merchant passes it on to the customer.</li>
+      <li><strong>customers/redact</strong>: we delete the customer's referral profile, click records and email records, and remove their email address and customer ID from any referred order. Rewards still waiting to be issued to them are cancelled. The order records themselves (order number, amounts, status) are kept with no link to the person.</li>
+      <li><strong>shop/redact</strong>: we delete everything we hold for the store, as described in section 06.</li>
     </ul>
 
     <h2><span class="section-num">11</span> Cookies and browser storage</h2>
     <p>marra sets no cookies and uses no local storage or tracking on a merchant's storefront, sign-up page or thank-you page.</p>
     <ul>
-      <li>A referral link adds a <code style="background:var(--stone);padding:2px 6px;border-radius:4px;font-size:13px;">marra_ref</code> code to the page address. The referral banner reads it to show the friend's discount, then removes it from the address bar. It is not stored in the browser.</li>
+      <li>A referral link adds a <code>marra_ref</code> code to the page address. The referral banner reads it to show the friend's discount, then removes it from the address bar. It is not stored in the browser.</li>
       <li>The friend's discount is applied by Shopify's own discount link, and Shopify remembers it until checkout using its own cookies.</li>
       <li>In the merchant dashboard, marra keeps one flag in the browser's session storage so that the redirect to Shopify's plan page is not repeated. It holds no personal data.</li>
     </ul>
@@ -344,7 +246,7 @@
     <p>We may update this privacy policy from time to time. When we do, we will publish the new version on this page and change the effective date at the top.</p>
 
     <h2><span class="section-num">15</span> Contact</h2>
-    <div class="contact-box">
+    <div class="contact">
       <p><strong>Email:</strong> <a href="mailto:hello@getmarra.com">hello@getmarra.com</a></p>
       <p><strong>Web:</strong> <a href="https://getmarra.com">https://getmarra.com</a></p>
       <p><strong>Operator:</strong> Useful for Humans, North East England, United Kingdom</p>
@@ -352,8 +254,13 @@
   </main>
 
   <footer>
-    <a href="/" style="text-decoration:none"><span class="footer-logo">marra<span style="color:var(--coral)">.</span></span></a>
-    <p class="footer-sub">Referral infrastructure for Shopify.</p>
+    <div class="wrap">
+      <p>marra. Referrals for Shopify stores.</p>
+      <nav aria-label="Footer">
+        <a href="/privacy">Privacy</a>
+        <a href="mailto:hello@getmarra.com">hello@getmarra.com</a>
+      </nav>
+    </div>
   </footer>
 
 </body>

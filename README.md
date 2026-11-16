@@ -1,50 +1,37 @@
-# marra. — Landing Page
+# marra landing site
 
-## Deploy to Netlify
+Two static pages, hosted on Netlify:
 
-### Option A: GitHub → Netlify (recommended)
+- `index.html`: the landing page, with the waitlist form (Netlify Forms)
+- `public/privacy.html`: the privacy policy, served at `/privacy`
 
-1. Push to GitHub:
-```bash
-cd marra-landing
-git init
-git add -A
-git commit -m "marra landing page v1"
-git remote add origin git@github.com:liamwt-12/marra-landing.git
-git push -u origin main
-```
-
-2. Go to app.netlify.com → "Add new site" → "Import from Git"
-3. Select the repo, Netlify will auto-detect the build settings from `netlify.toml`
-4. Deploy — you'll get a `.netlify.app` URL immediately
-
-5. Add custom domain:
-   - In Netlify: Domain settings → Add custom domain → `getmarra.com`
-   - In your DNS: Add a CNAME record pointing `getmarra.com` to your Netlify subdomain
-   - Netlify handles SSL automatically
-
-### Option B: Manual deploy
-
-```bash
-cd marra-landing
-npm install
-npm run build
-netlify deploy --prod --dir=dist
-```
+No framework and no JavaScript bundle. Vite is only used to serve the site
+locally and copy it to `dist/`.
 
 ## Local development
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:5173
+npm run build    # writes dist/
+npm run preview  # serves dist/
 ```
 
-Opens at http://localhost:5173
+The waitlist form posts to Netlify Forms, so it only saves submissions on
+Netlify. Locally it shows the error message.
 
-## Stack
+## OG image
 
-- Vite + React 18
-- Single component (`src/App.jsx`)
-- Fonts: Satoshi (Fontshare) + Instrument Serif (Google)
-- No external dependencies beyond React
-- Builds to static HTML/JS/CSS in `dist/`
+`public/og-image.png` (1200x630) is rendered from `og/og-image.html` with
+headless Chrome:
+
+```bash
+npm run og
+```
+
+## Deploy
+
+Netlify builds from `netlify.toml` (`npm run build`, publishes `dist/`).
+
+Fonts: Satoshi (Fontshare) and Instrument Serif italic (Google Fonts). If the
+fonts or hosting change, update the "This website" section of the privacy page.

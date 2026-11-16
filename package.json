@@ -6,16 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "postbuild": "node scripts/postbuild.mjs",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-router-dom": "^7.14.0"
+    "preview": "vite preview",
+    "og": "sh scripts/og.sh"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.2.0",
     "vite": "^5.0.0"
   }
 }

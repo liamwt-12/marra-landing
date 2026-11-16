@@ -1,13 +1,44 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
 [[redirects]]
   from = "/privacy"
   to = "/privacy.html"
   status = 200
 
+# Pages removed in the landing refresh. Send old links to the home page.
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "/vs/*"
+  to = "/"
+  status = 301
 
-[build]
-  command = "npm run build"
-  publish = "dist"
+[[redirects]]
+  from = "/blog"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/case-studies/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/shopify-plus-referral"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/klaviyo-referral-integration"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/apple-wallet-referral"
+  to = "/"
+  status = 301
