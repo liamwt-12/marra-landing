@@ -260,13 +260,14 @@
     <ul>
       <li><strong>Referral link email</strong> — sent once to a person who enters their email on a store's sign-up page. Sent once to a buyer only if Shopify reports that they subscribed to that store's email marketing. Other buyers see their link on the order thank-you page and are not emailed.</li>
       <li><strong>Reward email</strong> — sent to a customer when a friend's order earns them store credit or a reward code. Reward code emails are sent even after unsubscribing, because the email contains the reward.</li>
-      <li><strong>Customer data export</strong> — sent to the merchant's store email when Shopify forwards a customer's data request (see section 09).</li>
+      <li><strong>Customer data export</strong> — sent to the merchant's store email when Shopify forwards a customer's data request (see section 10).</li>
     </ul>
     <p>Customer emails contain the customer's first name (if we have it), the store's name, their referral link or reward, the reason they received it and an unsubscribe link. They are sent from hello@getmarra.com under the store's name, with the store's contact email as the reply address.</p>
 
     <h2><span class="section-num">05</span> Data storage and security</h2>
     <ul>
-      <li>Data is stored in a PostgreSQL database hosted on <strong>Railway</strong></li>
+      <li>Data is stored in a PostgreSQL database hosted on <strong>Railway</strong> in the <strong>United States</strong>. The app runs there too.</li>
+      <li><strong>International transfers:</strong> if you are a merchant in the UK or EEA, your customers' data is transferred to and processed in the United States by our hosting provider, Railway, and our email provider, Resend (see section 07).</li>
       <li>Shopify access tokens are encrypted using <strong>AES-256-GCM</strong></li>
       <li>Requests from Shopify are verified: webhooks and storefront requests by <strong>HMAC signature</strong>, the merchant dashboard by Shopify <strong>session tokens</strong></li>
       <li>All connections use <strong>TLS encryption</strong></li>
@@ -279,7 +280,7 @@
       <li><strong>Customer referral data:</strong> kept for as long as the store has marra installed. There is no automatic time limit. It is deleted when the customer's erasure request reaches us through Shopify, or when the store's data is deleted as above.</li>
       <li><strong>Webhook records</strong> (IDs used to ignore duplicates, no personal data): deleted automatically after 14 days.</li>
       <li><strong>Server logs:</strong> kept by our hosting provider for its standard log retention period.</li>
-      <li><strong>Backups:</strong> we take occasional manual backups of the database before major changes. A backup can contain data that has since been erased from the live database. We delete backups when they are no longer needed.</li>
+      <li><strong>Backups:</strong> backups are kept for up to 30 days and deleted automatically. A backup can contain data that has since been erased from the live database, until that backup is deleted.</li>
       <li><strong>Discount codes in Shopify:</strong> the discount and reward codes marra creates live in the merchant's own Shopify store and stay there after uninstall. Their titles include the customer's partly masked email address.</li>
     </ul>
 
@@ -287,12 +288,20 @@
     <p>marra uses the following providers to operate. Each receives only what is listed.</p>
     <ul>
       <li><strong>Shopify</strong> — the platform marra runs on. We read customer emails, first names, marketing consent and order counts from the store, and write discount codes and store credit to it. We also send Shopify the store's ID to check its marra subscription.</li>
-      <li><strong>Railway</strong> — application hosting and database. Holds all the data in section 02 and our server logs.</li>
+      <li><strong>Railway</strong> — application hosting and database, in the United States. Holds all the data in section 02 and our server logs.</li>
       <li><strong>Resend</strong> — email delivery. Receives each email we send: the recipient's address, the content described in section 04 and, for a customer data request, the export file. Resend tells us whether each email was delivered.</li>
     </ul>
     <p>The order thank-you page offers a "Share on WhatsApp" button. It opens WhatsApp with the customer's link filled in; marra sends nothing to WhatsApp itself.</p>
 
-    <h2><span class="section-num">08</span> Your rights (GDPR — EEA and UK)</h2>
+    <h2><span class="section-num">08</span> Merchants</h2>
+    <p>For the customer data marra handles for a store, the merchant is the controller and we are the processor.</p>
+    <ul>
+      <li>We act only on the merchant's instructions: running the referral programme as the merchant has set it up, and as described in this policy.</li>
+      <li>We delete or return a store's data when the merchant asks. Email <a href="mailto:hello@getmarra.com">hello@getmarra.com</a>.</li>
+      <li>The providers listed in section 07 are our sub-processors.</li>
+    </ul>
+
+    <h2><span class="section-num">09</span> Your rights (GDPR — EEA and UK)</h2>
     <p>Under the General Data Protection Regulation, you have the right to:</p>
     <ul>
       <li><strong>Access</strong> — request a copy of the personal data held about you</li>
@@ -301,10 +310,10 @@
       <li><strong>Portability</strong> — request your data in a machine-readable format</li>
       <li><strong>Objection</strong> — object to the processing of your data</li>
     </ul>
-    <p>If you are a customer of a store that uses marra, the quickest route is to ask that store: requests made through Shopify reach us automatically (see section 09). You can also contact <a href="mailto:hello@getmarra.com">hello@getmarra.com</a>. We respond to all requests within 30 days.</p>
+    <p>If you are a customer of a store that uses marra, the quickest route is to ask that store: requests made through Shopify reach us automatically (see section 10). You can also contact <a href="mailto:hello@getmarra.com">hello@getmarra.com</a>. We respond to all requests within 30 days.</p>
     <p>Every referral email has an unsubscribe link.</p>
 
-    <h2><span class="section-num">09</span> Shopify data requests</h2>
+    <h2><span class="section-num">10</span> Shopify data requests</h2>
     <p>marra handles Shopify's three mandatory privacy webhooks automatically, as soon as Shopify sends them:</p>
     <ul>
       <li><strong>customers/data_request</strong> — we email the merchant a file with everything we hold about that customer: their referral profile, the referrals they made, the referrals they received and their reward codes. The merchant passes it on to the customer.</li>
@@ -312,7 +321,7 @@
       <li><strong>shop/redact</strong> — we delete everything we hold for the store, as described in section 06.</li>
     </ul>
 
-    <h2><span class="section-num">10</span> Cookies and browser storage</h2>
+    <h2><span class="section-num">11</span> Cookies and browser storage</h2>
     <p>marra sets no cookies and uses no local storage or tracking on a merchant's storefront, sign-up page or thank-you page.</p>
     <ul>
       <li>A referral link adds a <code style="background:var(--stone);padding:2px 6px;border-radius:4px;font-size:13px;">marra_ref</code> code to the page address. The referral banner reads it to show the friend's discount, then removes it from the address bar. It is not stored in the browser.</li>
@@ -320,7 +329,7 @@
       <li>In the merchant dashboard, marra keeps one flag in the browser's session storage so that the redirect to Shopify's plan page is not repeated. It holds no personal data.</li>
     </ul>
 
-    <h2><span class="section-num">11</span> This website</h2>
+    <h2><span class="section-num">12</span> This website</h2>
     <ul>
       <li>getmarra.com is hosted on <strong>Netlify</strong>.</li>
       <li>If you join the waitlist, the email address you enter is stored by Netlify Forms and used only to contact you about marra.</li>
@@ -328,13 +337,13 @@
       <li>The site uses no analytics or advertising trackers.</li>
     </ul>
 
-    <h2><span class="section-num">12</span> Children's privacy</h2>
+    <h2><span class="section-num">13</span> Children's privacy</h2>
     <p>marra is not directed at individuals under the age of 13. We do not knowingly collect personal data from children. If you believe we have inadvertently collected data from a child, please contact <a href="mailto:hello@getmarra.com">hello@getmarra.com</a> and we will delete it promptly.</p>
 
-    <h2><span class="section-num">13</span> Changes to this policy</h2>
+    <h2><span class="section-num">14</span> Changes to this policy</h2>
     <p>We may update this privacy policy from time to time. When we do, we will publish the new version on this page and change the effective date at the top.</p>
 
-    <h2><span class="section-num">14</span> Contact</h2>
+    <h2><span class="section-num">15</span> Contact</h2>
     <div class="contact-box">
       <p><strong>Email:</strong> <a href="mailto:hello@getmarra.com">hello@getmarra.com</a></p>
       <p><strong>Web:</strong> <a href="https://getmarra.com">https://getmarra.com</a></p>
