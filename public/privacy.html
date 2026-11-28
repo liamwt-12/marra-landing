@@ -209,7 +209,7 @@
   <main>
     <p class="page-label">Legal</p>
     <h1>Privacy Policy</h1>
-    <p class="updated">Effective: 17 November 2026</p>
+    <p class="updated">Effective: 28 November 2026</p>
 
     <h2><span class="section-num">01</span> Who we are</h2>
     <p>marra is a Shopify referral app operated by <strong>Useful for Humans Ltd</strong>.</p>
@@ -225,8 +225,9 @@
     <ul>
       <li>Store domain, store name, Shopify shop ID and store currency</li>
       <li>The store's contact email address</li>
-      <li>App settings: the friend discount amount, the reward amount and setup progress. Rewards are given only for new customers. That is fixed behaviour of the app, not a setting you can change.</li>
+      <li>App settings: the friend discount (a fixed amount or a percentage), the reward amount, setup progress, and whether marra sends customer emails or leaves them to the store's own Klaviyo flows. Rewards are given only for new customers. That is fixed behaviour of the app, not a setting you can change.</li>
       <li>Shopify access and refresh tokens (encrypted with AES-256-GCM)</li>
+      <li>If the merchant connects Klaviyo: their Klaviyo private API key (encrypted with AES-256-GCM). We only ever show its last four characters.</li>
     </ul>
     <p><strong>Customers who share</strong> (processed on behalf of merchants)</p>
     <ul>
@@ -285,6 +286,7 @@
           <li>The merchant asks us to delete it (section 08).</li>
         </ul>
       </li>
+      <li><strong>Klaviyo events</strong> (only for stores that connect Klaviyo): we keep a copy of each event for up to 7 days so that delivery can be retried, then delete it. A customer's or store's erasure request also deletes events still waiting to be sent.</li>
       <li><strong>Webhook records</strong> (IDs used to ignore duplicates, no personal data): deleted automatically after 14 days.</li>
       <li><strong>Server logs:</strong> kept by our hosting provider for its standard log retention period.</li>
       <li><strong>Backups:</strong> we take database backups by hand from time to time. Backup files older than 30 days are deleted automatically, except that the most recent backup is always kept until a newer one replaces it. A backup can contain data that has since been erased from the live database, until that backup is deleted.</li>
@@ -298,6 +300,7 @@
       <li><strong>Railway</strong>: application hosting and database, in the United States. Holds all the data in section 02 and our server logs.</li>
       <li><strong>Resend</strong>: email delivery. Receives each email we send: the recipient's address, the content described in section 04 and, for a customer data request, the export file. Resend tells us whether each email was delivered.</li>
     </ul>
+    <p><strong>Klaviyo, only if the merchant connects it.</strong> A merchant can connect their own Klaviyo account so their own email, SMS or WhatsApp flows can use marra's referral events. marra then sends that Klaviyo account the customer's email address and first name, their referral link and codes, the friend discount, the reward and its code or store credit details, and, for referred orders, the order number. The merchant chooses to connect Klaviyo, can disconnect it at any time in marra's settings, and is responsible for that data once it is in their Klaviyo account. Klaviyo is the merchant's provider, not ours.</p>
     <p>The order thank-you page offers a "Share on WhatsApp" button. It opens WhatsApp with the customer's link filled in; marra sends nothing to WhatsApp itself.</p>
 
     <h2><span class="section-num">08</span> Merchants</h2>
@@ -305,7 +308,7 @@
     <ul>
       <li>We act only on the merchant's instructions: running the referral programme as the merchant has set it up, and as described in this policy.</li>
       <li>We delete or return a store's data when the merchant asks. Email <a href="mailto:hello@getmarra.com">hello@getmarra.com</a>.</li>
-      <li>The providers listed in section 07 are our sub-processors.</li>
+      <li>Railway and Resend (section 07) are our sub-processors. Klaviyo is not: when a merchant connects it, it is the merchant's own provider, and we send it data on the merchant's instruction.</li>
     </ul>
 
     <h2><span class="section-num">09</span> Your rights (GDPR, EEA and UK)</h2>
