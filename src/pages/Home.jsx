@@ -361,9 +361,9 @@ function Manifesto() {
 }
 
 /* ═══════════════════════════════════════
-   COMING TO THE SHOPIFY APP STORE (plain text, no form, no link yet)
+   AVAILABLE ON THE SHOPIFY APP STORE
 ═══════════════════════════════════════ */
-function ComingSoon() {
+function AppStore() {
   return (
     <section id="app-store" style={{ background: "var(--ink)", padding: "100px 28px", textAlign: "center" }}>
       <div style={{ maxWidth: 560, margin: "0 auto" }}>
@@ -372,11 +372,12 @@ function ComingSoon() {
           fontSize: "clamp(32px,4.5vw,48px)", color: "#fff",
           letterSpacing: "-0.04em", lineHeight: 1.08, marginBottom: 16,
         }}>
-          Coming to the Shopify App Store<span style={{ color: "var(--coral)" }}>.</span>
+          Available on the Shopify App Store<span style={{ color: "var(--coral)" }}>.</span>
         </h2>
-        <p style={{ fontSize: 16, color: "rgba(255,255,255,0.6)", lineHeight: 1.6, maxWidth: 460, margin: "0 auto" }}>
-          marra will be available to install from the Shopify App Store. Questions in the meantime: hello@getmarra.com.
+        <p style={{ fontSize: 16, color: "rgba(255,255,255,0.6)", lineHeight: 1.6, maxWidth: 460, margin: "0 auto 32px" }}>
+          Install marra from the Shopify App Store. $49 a month, 14-day free trial. Questions: hello@getmarra.com.
         </p>
+        <a href="https://apps.shopify.com/marra" className="cta-primary">Install from the Shopify App Store</a>
       </div>
     </section>
   );
@@ -428,7 +429,7 @@ export default function Home() {
                 textTransform: "uppercase", letterSpacing: "0.06em",
               }}>
                 <span style={{ width: 5, height: 5, borderRadius: "50%", background: "#fff" }} />
-                Pre-launch
+                Now on the Shopify App Store
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 7, background: "var(--coral-light)", border: "1px solid rgba(255,92,71,0.18)", borderRadius: 100, padding: "5px 14px", fontSize: 12, fontWeight: 700, color: "var(--coral)" }}>
                 <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--coral)", animation: "coralPulse 2s infinite", boxShadow: "0 0 0 0 rgba(255,92,71,0.4)", display: "inline-block" }} />
@@ -447,8 +448,8 @@ export default function Home() {
             </p>
 
             <div style={fade(0.26)}>
-              <p style={{ fontSize: 16, fontWeight: 700, color: "var(--ink)" }}>Coming to the Shopify App Store.</p>
-              <p style={{ fontSize: 13, color: "var(--muted-2)", marginTop: 8 }}>$49 a month, 14-day free trial</p>
+              <a href="https://apps.shopify.com/marra" className="cta-primary">Install from the Shopify App Store</a>
+              <p style={{ fontSize: 13, color: "var(--muted-2)", marginTop: 12 }}>$49 a month, 14-day free trial</p>
             </div>
 
             <div style={{ ...fade(0.34), marginTop: 28, display: "flex", gap: 24, flexWrap: "wrap" }}>
@@ -569,13 +570,15 @@ export default function Home() {
                   <span key={f} style={{ background: "var(--stone)", border: "1px solid var(--line)", borderRadius: 100, padding: "5px 12px", fontSize: 12, color: "var(--ink)", fontWeight: 600 }}>{f}</span>
                 ))}
               </div>
-              <p style={{ textAlign: "center", fontSize: 15, fontWeight: 700, color: "var(--ink)" }}>Coming to the Shopify App Store.</p>
+              <div style={{ textAlign: "center" }}>
+                <a href="https://apps.shopify.com/marra" className="cta-primary">Install from the Shopify App Store</a>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <ComingSoon />
+      <AppStore />
     </PageShell>
   );
 }

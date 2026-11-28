@@ -28,14 +28,14 @@ export default function Nav() {
               background: "var(--coral)", color: "#fff",
               fontSize: 10, fontWeight: 800, letterSpacing: "0.04em", textTransform: "uppercase",
               padding: "3px 9px", borderRadius: 100,
-            }}>Pre-launch</span>
+            }}>Live</span>
           </Link>
           <div className="hide-mob" style={{ display: "flex", gap: 24, marginLeft: 22 }}>
             <Link to="/#features" className="nav-link">Features</Link>
             <Link to="/#pricing" className="nav-link">Pricing</Link>
           </div>
         </div>
-        <span className="hide-mob" style={{ fontSize: 14, fontWeight: 600, color: "var(--muted)" }}>Coming to the Shopify App Store</span>
+        <a href="https://apps.shopify.com/marra" className="cta-primary hide-mob" style={{ padding: "9px 18px", fontSize: 14 }}>Install on Shopify</a>
       </div>
     </nav>
   );
