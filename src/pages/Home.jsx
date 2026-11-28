@@ -107,7 +107,7 @@ function ProofTicker() {
     { stat: "Unique link", copy: "and discount for every sharer" },
     { stat: "Store credit", copy: "or a one-time code" },
     { stat: "New customers", copy: "only" },
-    { stat: "$49 a month", copy: "14-day free trial" },
+    { stat: "$14.99 a month", copy: "14-day free trial" },
   ];
   const doubled = [...items, ...items];
   return (
@@ -375,7 +375,7 @@ function AppStore() {
           Available on the Shopify App Store<span style={{ color: "var(--coral)" }}>.</span>
         </h2>
         <p style={{ fontSize: 16, color: "rgba(255,255,255,0.6)", lineHeight: 1.6, maxWidth: 460, margin: "0 auto 32px" }}>
-          Install marra from the Shopify App Store. $49 a month, 14-day free trial. Questions: hello@getmarra.com.
+          Install marra from the Shopify App Store. $14.99 a month, 14-day free trial. Questions: hello@getmarra.com.
         </p>
         <a href="https://apps.shopify.com/marra" className="cta-primary">Install from the Shopify App Store</a>
       </div>
@@ -449,7 +449,7 @@ export default function Home() {
 
             <div style={fade(0.26)}>
               <a href="https://apps.shopify.com/marra" className="cta-primary">Install from the Shopify App Store</a>
-              <p style={{ fontSize: 13, color: "var(--muted-2)", marginTop: 12 }}>$49 a month, 14-day free trial</p>
+              <p style={{ fontSize: 13, color: "var(--muted-2)", marginTop: 12 }}>$14.99 a month, 14-day free trial</p>
             </div>
 
             <div style={{ ...fade(0.34), marginTop: 28, display: "flex", gap: 24, flexWrap: "wrap" }}>
@@ -553,13 +553,13 @@ export default function Home() {
           <h2 style={{ fontWeight: 900, fontSize: 32, color: "var(--ink)", letterSpacing: "-0.03em", marginBottom: 10 }}>
             Simple pricing<span style={{ color: "var(--coral)" }}>.</span>
           </h2>
-          <p style={{ fontSize: 15, color: "var(--muted)", maxWidth: 360, margin: "0 auto" }}>$49 a month, 14-day free trial.</p>
+          <p style={{ fontSize: 15, color: "var(--muted)", maxWidth: 360, margin: "0 auto" }}>$14.99 a month, 14-day free trial.</p>
         </div>
         <div className={`fade-up${pricingVis ? " in" : ""}`} style={{ transitionDelay: "0.1s", maxWidth: 420, margin: "0 auto" }}>
           <div style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 18, overflow: "hidden", boxShadow: "0 2px 4px rgba(0,0,0,0.04), 0 24px 64px rgba(0,0,0,0.08)" }}>
             <div style={{ background: "var(--ink)", padding: "32px 36px 28px" }}>
               <div style={{ display: "flex", alignItems: "flex-end", gap: 6, marginBottom: 4 }}>
-                <span style={{ fontWeight: 900, fontSize: 54, color: "#fff", letterSpacing: "-0.04em", lineHeight: 1 }}>$49</span>
+                <span style={{ fontWeight: 900, fontSize: 54, color: "#fff", letterSpacing: "-0.04em", lineHeight: 1 }}>$14.99</span>
                 <span style={{ fontSize: 16, color: "rgba(255,255,255,0.3)", fontWeight: 500, paddingBottom: 8 }}>/month</span>
               </div>
               <p style={{ fontSize: 13, color: "rgba(255,255,255,0.3)", fontWeight: 500 }}>14-day free trial</p>
