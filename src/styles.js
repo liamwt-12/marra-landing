@@ -77,6 +77,8 @@ export const CSS = `
     color: var(--ink); text-decoration: none; opacity: 0.45; transition: opacity 0.15s;
   }
   .nav-link:hover { opacity: 1; }
+  .nav-on-dark .nav-link { color: #fff; opacity: 0.78; }
+  .nav-on-dark .nav-link:hover { opacity: 1; }
 
   /* System horizontal scroll */
   .system-scroll {
@@ -111,7 +113,7 @@ export const CSS = `
     width: 6px; height: 6px; border-radius: 50%; background: var(--coral);
   }
   .prose strong { color: var(--ink); font-weight: 800; }
-  .prose a { color: var(--coral); text-decoration: none; border-bottom: 1px solid rgba(255,92,71,0.3); }
+  .prose a { color: var(--coral-text); text-decoration: none; border-bottom: 1px solid rgba(214,62,40,0.35); font-weight: 600; }
   .prose a:hover { border-bottom-color: var(--coral); }
   .prose blockquote {
     margin: 32px 0; padding: 20px 26px;

@@ -1,15 +1,18 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import { CSS } from "./styles";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
-import Calculator from "./pages/Calculator";
-import Agencies from "./pages/Agencies";
-import Guide from "./pages/Guide";
+// Loaded only when visited, so the home page stays as light as before.
+const Calculator = lazy(() => import("./pages/Calculator"));
+const Agencies = lazy(() => import("./pages/Agencies"));
+const Guide = lazy(() => import("./pages/Guide"));
 
 export default function App() {
   return (
     <>
       <style>{CSS}</style>
+      <Suspense fallback={<div style={{ minHeight: "100vh", background: "var(--warm-white)" }} />}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/calculator" element={<Calculator />} />
@@ -18,6 +21,7 @@ export default function App() {
         {/* /privacy is served as a static file (public/privacy.html) via netlify.toml */}
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
     </>
   );
 }

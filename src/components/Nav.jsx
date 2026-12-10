@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  // Pages that open on a dark band: light text until the bar turns solid.
+  const onDark = useLocation().pathname === "/calculator" && !scrolled;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -22,7 +24,7 @@ export default function Nav() {
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "15px 28px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
           <Link to="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
-            <span style={{ fontWeight: 900, fontSize: 20, color: "var(--ink)", letterSpacing: "-0.05em" }}>marra<span style={{ color: "var(--coral)" }}>.</span></span>
+            <span style={{ fontWeight: 900, fontSize: 20, color: onDark ? "#fff" : "var(--ink)", letterSpacing: "-0.05em", transition: "color 0.3s" }}>marra<span style={{ color: "var(--coral)" }}>.</span></span>
             <span style={{
               display: "inline-flex", alignItems: "center",
               background: "var(--coral-strong)", color: "#fff",
@@ -30,14 +32,14 @@ export default function Nav() {
               padding: "3px 9px", borderRadius: 100,
             }}>Live</span>
           </Link>
-          <div className="hide-mob" style={{ display: "flex", gap: 24, marginLeft: 22 }}>
+          <div className={`hide-mob${onDark ? " nav-on-dark" : ""}`} style={{ display: "flex", gap: 24, marginLeft: 22 }}>
             <Link to="/calculator" className="nav-link">Calculator</Link>
             <Link to="/#features" className="nav-link">Features</Link>
             <Link to="/agencies" className="nav-link">Agencies</Link>
             <Link to="/#pricing" className="nav-link">Pricing</Link>
           </div>
         </div>
-        <Link to="/calculator" className="show-mob text-link" style={{ fontSize: 14 }}>Calculator</Link>
+        <Link to="/calculator" className="show-mob text-link" style={{ fontSize: 14, color: onDark ? "#fff" : undefined }}>Calculator</Link>
         <a href="https://apps.shopify.com/marra" className="cta-primary hide-mob" style={{ padding: "9px 18px", fontSize: 14 }}>Install on Shopify</a>
       </div>
     </nav>

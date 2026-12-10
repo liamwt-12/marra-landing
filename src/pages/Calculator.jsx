@@ -417,6 +417,7 @@ const CALC_CSS = `
 .c-step input[type=text]:hover{border-color:#D5D0C8}
 .c-step input[type=text]:focus,.c-bank-opts input:focus{outline:none;background:#fff;border-color:var(--coral-strong);box-shadow:0 0 0 4px rgba(255,92,71,.16)}
 .c-step input:disabled{opacity:.5}
+.c-step .c-affix.pre input{padding-left:30px}.c-step .c-affix.post input{padding-right:34px}
 .c-inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .c-seg{display:inline-flex;background:#F1EEEA;border-radius:12px;padding:4px;gap:3px;flex-wrap:wrap}
 .c-seg button{font:700 13.5px 'Satoshi',sans-serif;border:0;background:transparent;color:#3A3733;padding:10px 14px;border-radius:9px;cursor:pointer}
