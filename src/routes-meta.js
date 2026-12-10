@@ -20,6 +20,21 @@ export const ROUTES = {
     description: "Give £5, get £5. marra adds a referral programme to your Shopify store, in your store's name. $14.99 a month, 30-day free trial.",
     canonical: `${SITE_URL}/`,
   },
+  "/calculator": {
+    title: "Will referrals pay for your store? The honest calculator | marra.",
+    description: "Free referral calculator for Shopify stores. Profit per referred order, break-even, what would need to be true, and wording ready to use. No email, nothing leaves your browser.",
+    canonical: `${SITE_URL}/calculator`,
+  },
+  "/guide": {
+    title: "Do referrals suit my store? A plain-English guide | marra.",
+    description: "When a referral programme pays, when it doesn't, how to pick a first offer and what to measure after 60 days. For any Shopify store, with any app.",
+    canonical: `${SITE_URL}/guide`,
+  },
+  "/agencies": {
+    title: "For agencies: you sell the cake, we supply the recipe | marra.",
+    description: "marra for Shopify agencies: free on development stores, $14.99 per client, no commission or markup, and the Klaviyo recipe kit free.",
+    canonical: `${SITE_URL}/agencies`,
+  },
 };
 
 /** Convenience: paths that the postbuild script should pre-render. Skips '/' because dist/index.html already exists. */
