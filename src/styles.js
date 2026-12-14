@@ -14,8 +14,10 @@ export const CSS = `
     --warm-white:  #FAF9F7;
     --stone:       #F4F2EF;
     --stone-2:     #EAE7E3;
-    --muted:       #8C8882;
-    --muted-2:     #B8B4AF;
+    --muted:       #6B6760;  /* 5.3:1 on warm white (was #8C8882, 3.35:1) */
+    --muted-2:     #77736C;  /* 4.5:1 (was #B8B4AF, 1.96:1) */
+    --coral-strong:#D63E28;  /* buttons: white text 4.59:1 */
+    --coral-text:  #C2361F;  /* small coral text: 5.2:1 */
     --line:        rgba(0,0,0,0.07);
     --green:       #22C55E;
   }
@@ -25,6 +27,26 @@ export const CSS = `
     transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
   }
   .fade-up.in { opacity: 1; transform: none; }
+
+  /* Round 3: gentle life. Slow, small, and off for anyone who asks for less motion. */
+  .show-mob { display: none; }
+  .lift { transition: transform 0.5s cubic-bezier(0.16,1,0.3,1), box-shadow 0.5s cubic-bezier(0.16,1,0.3,1); }
+  .lift:hover { transform: translateY(-4px); box-shadow: 0 18px 44px rgba(15,14,13,0.12); }
+  .text-link { font-family: 'Satoshi',sans-serif; font-size: 15px; font-weight: 700; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--coral); padding-bottom: 2px; transition: color 0.2s; }
+  .text-link:hover { color: var(--coral-text); }
+  .door { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; border-radius: 18px; padding: 28px 26px; min-height: 220px; }
+  .door .go { margin-top: auto; font-size: 13px; font-weight: 700; display: inline-flex; gap: 6px; align-items: center; }
+  .door .go span { transition: transform 0.35s cubic-bezier(0.16,1,0.3,1); }
+  .door:hover .go span { transform: translateX(4px); }
+  .calc-band-glow { animation: glowDrift 18s ease-in-out infinite alternate; }
+  @keyframes glowDrift { from { transform: translate(0,0) scale(1); } to { transform: translate(-40px,30px) scale(1.08); } }
+  :focus-visible { outline: 3px solid rgba(214,62,40,0.45); outline-offset: 2px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+    .fade-up { opacity: 1 !important; transform: none !important; }
+    .ticker-inner { animation: none !important; }
+    .lift:hover { transform: none; }
+  }
 
   @keyframes ticker     { to { transform: translateX(-50%); } }
   @keyframes pulse      { 50% { box-shadow: 0 0 0 6px rgba(34,197,94,0); } }
@@ -36,18 +58,18 @@ export const CSS = `
   .ticker-inner { display:flex; width:max-content; animation: ticker 42s linear infinite; }
 
   .cta-primary {
-    background: var(--coral); color: #fff;
+    background: var(--coral-strong); color: #fff;
     padding: 15px 30px; border-radius: 10px;
     font-family: 'Satoshi', sans-serif;
     font-size: 15px; font-weight: 700;
     text-decoration: none; display: inline-block;
     letter-spacing: -0.01em; cursor: pointer; border: none;
-    box-shadow: 0 1px 2px rgba(255,92,71,0.2), 0 8px 24px rgba(255,92,71,0.28);
+    box-shadow: 0 1px 2px rgba(214,62,40,0.2), 0 8px 24px rgba(214,62,40,0.3);
     transition: transform 0.18s, box-shadow 0.18s;
   }
   .cta-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 1px 2px rgba(255,92,71,0.2), 0 18px 40px rgba(255,92,71,0.38);
+    box-shadow: 0 1px 2px rgba(214,62,40,0.2), 0 18px 40px rgba(214,62,40,0.38);
   }
 
   .nav-link {
@@ -55,6 +77,8 @@ export const CSS = `
     color: var(--ink); text-decoration: none; opacity: 0.45; transition: opacity 0.15s;
   }
   .nav-link:hover { opacity: 1; }
+  .nav-on-dark .nav-link { color: #fff; opacity: 0.78; }
+  .nav-on-dark .nav-link:hover { opacity: 1; }
 
   /* System horizontal scroll */
   .system-scroll {
@@ -89,7 +113,7 @@ export const CSS = `
     width: 6px; height: 6px; border-radius: 50%; background: var(--coral);
   }
   .prose strong { color: var(--ink); font-weight: 800; }
-  .prose a { color: var(--coral); text-decoration: none; border-bottom: 1px solid rgba(255,92,71,0.3); }
+  .prose a { color: var(--coral-text); text-decoration: none; border-bottom: 1px solid rgba(214,62,40,0.35); font-weight: 600; }
   .prose a:hover { border-bottom-color: var(--coral); }
   .prose blockquote {
     margin: 32px 0; padding: 20px 26px;
@@ -104,6 +128,7 @@ export const CSS = `
     .stats-grid { grid-template-columns: 1fr !important; }
     .reason-grid { grid-template-columns: 1fr !important; }
     .hide-mob   { display: none !important; }
+    .show-mob   { display: inline-flex !important; }
     .hero-h1    { font-size: clamp(32px,9vw,50px) !important; }
     .compare-table { font-size: 12px !important; }
     .compare-table th, .compare-table td { padding: 12px 14px !important; }

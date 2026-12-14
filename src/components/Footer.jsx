@@ -4,10 +4,13 @@ export default function Footer() {
   return (
     <footer style={{ background: "var(--ink-2)", borderTop: "1px solid rgba(255,255,255,0.04)", padding: "44px 28px 32px", textAlign: "center" }}>
       <span style={{ fontWeight: 900, fontSize: 18, color: "#fff", letterSpacing: "-0.04em" }}>marra<span style={{ color: "var(--coral)" }}>.</span></span>
-      <p style={{ fontSize: 12, color: "rgba(255,255,255,0.32)", marginTop: 8 }}>Referrals for Shopify stores.</p>
+      <p style={{ fontSize: 12, color: "rgba(255,255,255,0.55)", marginTop: 8 }}>Referrals for Shopify stores.</p>
       <div style={{ display: "flex", justifyContent: "center", gap: 22, marginTop: 18, flexWrap: "wrap" }}>
         {[
           { to: "/", label: "Home" },
+          { to: "/calculator", label: "Calculator" },
+          { to: "/guide", label: "Guide" },
+          { to: "/agencies", label: "Agencies" },
         ].map(l => (
           <Link key={l.to} to={l.to} style={{ fontSize: 12, color: "rgba(255,255,255,0.45)", textDecoration: "none", fontWeight: 500 }}>{l.label}</Link>
         ))}
