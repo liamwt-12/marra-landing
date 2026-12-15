@@ -420,11 +420,12 @@ export default function Home() {
 
   return (
     <PageShell path="/">
-      {/* HERO */}
-      <section style={{ maxWidth: 1100, margin: "0 auto", padding: "130px 28px 80px" }}>
+      {/* HERO: fills the first screen below the fixed header; the ticker sits on its bottom edge */}
+      <div className="hero-screen">
+      <section className="hero" style={{ maxWidth: 1100, margin: "0 auto", width: "100%" }}>
         <div className="hero-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56, alignItems: "center" }}>
           <div>
-            <div style={{ ...fade(0.04), marginBottom: 18, display: "flex", flexWrap: "wrap", gap: 8 }}>
+            <div className="hero-badges" style={{ ...fade(0.04), marginBottom: 18, display: "flex", flexWrap: "wrap", gap: 8 }}>
               <span style={{
                 display: "inline-flex", alignItems: "center", gap: 7,
                 background: "var(--coral)", color: "#fff",
@@ -446,17 +447,17 @@ export default function Home() {
               <br />done quietly<span style={{ color: "var(--coral)" }}>.</span>
             </h1>
 
-            <p style={{ ...fade(0.18), fontSize: 17, color: "var(--muted)", lineHeight: 1.65, maxWidth: 420, marginBottom: 32 }}>
+            <p className="hero-lede" style={{ ...fade(0.18), fontSize: 17, color: "var(--muted)", lineHeight: 1.65, maxWidth: 420, marginBottom: 32 }}>
               Give £5, get £5. Your customers share a link, their friends get money off, and the sharer gets a reward. The banner and the thank-you block sit in your store's theme. The sign-up page and the emails are in your store's name, sent from hello@getmarra.com.
             </p>
 
-            <div style={fade(0.26)}>
+            <div className="hero-cta" style={fade(0.26)}>
               <a href="https://apps.shopify.com/marra" className="cta-primary">Install from the Shopify App Store</a>
               <p style={{ marginTop: 18 }}><Link to="/calculator" className="text-link">Will it pay? Try the calculator →</Link></p>
               <p style={{ fontSize: 13, color: "var(--muted-2)", marginTop: 12 }}>$14.99 a month, 30-day free trial</p>
             </div>
 
-            <div style={{ ...fade(0.34), marginTop: 28, display: "flex", gap: 24, flexWrap: "wrap" }}>
+            <div className="hero-features" style={{ ...fade(0.34), marginTop: 28, display: "flex", gap: 24, flexWrap: "wrap" }}>
               {[
                 { icon: "smartphone", l: "Store banner" },
                 { icon: "bolt", l: "Thank-you page block" },
@@ -468,12 +469,16 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <div style={fade(0.16)}><Dashboard /></div>
+          <div className="hero-visual" style={fade(0.16)}><Dashboard /></div>
         </div>
       </section>
 
       {/* TICKER */}
       <ProofTicker />
+      </div>
+
+      {/* Phones: the product mock follows the ticker so the first screen holds the pitch */}
+      <div className="hero-visual-mob" style={{ padding: "48px 28px 0" }}><Dashboard /></div>
 
       {/* STATS */}
       <section style={{ maxWidth: 1100, margin: "0 auto", padding: "80px 28px" }}>
