@@ -123,6 +123,32 @@ export const CSS = `
     font-size: 19px; color: var(--ink); line-height: 1.55;
   }
 
+  /* Home hero: exactly one screen below the fixed header (nav is 67px, 58px on phones). */
+  :root { --header-h: 67px; }
+  .hero-screen {
+    margin-top: var(--header-h);
+    min-height: calc(100vh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
+    display: flex; flex-direction: column;
+  }
+  .hero-screen > .hero { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 6svh, 72px) 28px; }
+  .hero-visual-mob { display: none; }
+  /* Short screens: tighter spacing inside the hero so the ticker still lands on the first screen. */
+  @media (max-height: 760px) {
+    .hero-screen > .hero { padding-top: 12px; padding-bottom: 12px; }
+    .hero-h1    { margin-bottom: 16px !important; }
+    .hero-lede  { margin-bottom: 24px !important; }
+    .hero-features { margin-top: 20px !important; }
+  }
+  @media (max-height: 760px) and (max-width: 820px) {
+    .hero-badges { margin-bottom: 12px !important; gap: 6px !important; }
+    .hero-h1    { font-size: 32px !important; margin-bottom: 12px !important; }
+    .hero-lede  { font-size: 15px !important; line-height: 1.5 !important; margin-bottom: 18px !important; }
+    .hero-cta .cta-primary { padding-top: 13px; padding-bottom: 13px; }
+    .hero-cta p { margin-top: 10px !important; }
+    .hero-features { margin-top: 14px !important; gap: 8px 18px !important; }
+  }
+
   @media (max-width: 820px) {
     .hero-grid  { grid-template-columns: 1fr !important; gap: 40px !important; }
     .stats-grid { grid-template-columns: 1fr !important; }
@@ -130,6 +156,9 @@ export const CSS = `
     .hide-mob   { display: none !important; }
     .show-mob   { display: inline-flex !important; }
     .hero-h1    { font-size: clamp(32px,9vw,50px) !important; }
+    :root { --header-h: 58px; }
+    .hero-visual { display: none; }
+    .hero-visual-mob { display: block; }
     .compare-table { font-size: 12px !important; }
     .compare-table th, .compare-table td { padding: 12px 14px !important; }
     .system-scroll-card { width: 85vw !important; }
